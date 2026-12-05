@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cheerful stylized spark/flame with a bright inner core -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,23 C54,23 69,37 69,54 C69,64.5 62.3,73 54,73 C45.7,73 39,64.5 39,54 C39,47.5 42.6,41.6 45.6,37.8 C45.2,41.8 46.8,44.4 49.4,44.9 C48.2,37.6 50.8,29.5 54,23 Z" />
+    <!-- Playful sparkle star at top right -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M73,27 L74.8,31.2 L79,33 L74.8,34.8 L73,39 L71.2,34.8 L67,33 L71.2,31.2 Z" />
+    <!-- Subtle circular progress ring accent beneath flame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,78.5 A24,24 0 0,0 72,78.5"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFFFFF" />
+</vector>
