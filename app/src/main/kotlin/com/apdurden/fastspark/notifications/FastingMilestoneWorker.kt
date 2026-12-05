@@ -15,6 +15,7 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import com.apdurden.fastspark.MainActivity
 import com.apdurden.fastspark.R
+import com.apdurden.fastspark.widget.FastSparkWidgetProvider
 
 class FastingMilestoneWorker(
     appContext: Context,
@@ -22,6 +23,12 @@ class FastingMilestoneWorker(
 ) : Worker(appContext, workerParams) {
 
     override fun doWork(): Result {
+        // Always refresh the home screen widget when a stage changes or goal completes
+        FastSparkWidgetProvider.requestUpdate(applicationContext)
+
+        val showNotification = inputData.getBoolean(KEY_SHOW_NOTIFICATION, true)
+        if (!showNotification) return Result.success()
+
         val title = inputData.getString(KEY_TITLE) ?: return Result.success()
         val body = inputData.getString(KEY_BODY) ?: return Result.success()
         val notificationId = inputData.getInt(KEY_NOTIFICATION_ID, DEFAULT_NOTIFICATION_ID)
@@ -72,6 +79,7 @@ class FastingMilestoneWorker(
         const val KEY_TITLE = "title"
         const val KEY_BODY = "body"
         const val KEY_NOTIFICATION_ID = "notification_id"
+        const val KEY_SHOW_NOTIFICATION = "show_notification"
         private const val DEFAULT_NOTIFICATION_ID = 4100
 
         fun ensureNotificationChannel(context: Context) {

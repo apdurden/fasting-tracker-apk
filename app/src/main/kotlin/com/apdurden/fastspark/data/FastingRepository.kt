@@ -9,6 +9,7 @@ import com.apdurden.fastspark.domain.FastingSettings
 import com.apdurden.fastspark.domain.GamificationEngine
 import com.apdurden.fastspark.notifications.NotificationScheduler
 import com.apdurden.fastspark.notifications.WorkManagerNotificationScheduler
+import com.apdurden.fastspark.widget.FastSparkWidgetProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -59,6 +60,7 @@ class FastingRepository(
     private val notificationScheduler: NotificationScheduler,
     private val clockMillis: () -> Long = { System.currentTimeMillis() },
     private val zoneIdProvider: () -> ZoneId = { ZoneId.systemDefault() },
+    private val onStateChanged: () -> Unit = {},
 ) {
     private val lock = Any()
     private val _state: MutableStateFlow<FastingPersistedState>
@@ -236,12 +238,17 @@ class FastingRepository(
     private fun commitState(updated: FastingPersistedState) {
         _state.value = updated
         store.save(updated)
+        onStateChanged()
     }
 
     private fun syncNotifications(state: FastingPersistedState, now: Long) {
         val active = state.activeFast
-        if (active != null && state.settings.notificationsEnabled) {
-            notificationScheduler.scheduleForActiveFast(active, now)
+        if (active != null) {
+            notificationScheduler.scheduleForActiveFast(
+                activeFast = active,
+                nowEpochMillis = now,
+                showNotifications = state.settings.notificationsEnabled,
+            )
         } else {
             notificationScheduler.cancelAll()
         }
@@ -253,9 +260,11 @@ class FastingRepository(
 
         fun getInstance(context: Context): FastingRepository {
             return instance ?: synchronized(this) {
+                val appContext = context.applicationContext
                 instance ?: FastingRepository(
-                    store = JsonFileStateStore(File(context.applicationContext.filesDir, "fastspark_state.json")),
-                    notificationScheduler = WorkManagerNotificationScheduler(context.applicationContext),
+                    store = JsonFileStateStore(File(appContext.filesDir, "fastspark_state.json")),
+                    notificationScheduler = WorkManagerNotificationScheduler(appContext),
+                    onStateChanged = { FastSparkWidgetProvider.requestUpdate(appContext) },
                 ).also { instance = it }
             }
         }

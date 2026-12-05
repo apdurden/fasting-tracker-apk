@@ -16,6 +16,7 @@ A bright, playful **Material You** Android intermittent fasting tracker built wi
   - **10 Milestone Badges** + a full-screen **confetti celebration** whenever you complete a fast.
 - **History Log & Monthly Streak Calendar**: Color-coded monthly calendar (Goal Met, Grace Day, Partial Fast) with date filtering, summary stats, and chronological fast logs.
 - **Local Milestone & Completion Notifications**: Reliable `WorkManager`-scheduled alerts for upcoming stage transitions and goal completion, automatically rescheduled whenever you edit your start time or goal.
+- **Material You Home Screen Widget**: Live-ticking countdown widget showing time left, current fasting stage, progress bar, streak badge, and a one-tap **Start Fast / Stop Fast / Finish** button right from your home screen.
 - **Bright Material You Theme**: Dynamic wallpaper colors on Android 12+ (with a toggleable sunny Coral/Mint/Lavender Material 3 palette).
 
 ## Project Structure

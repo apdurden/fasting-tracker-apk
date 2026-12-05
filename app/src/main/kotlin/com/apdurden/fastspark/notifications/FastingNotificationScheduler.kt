@@ -9,7 +9,11 @@ import com.apdurden.fastspark.domain.FastingStage
 import java.util.concurrent.TimeUnit
 
 interface NotificationScheduler {
-    fun scheduleForActiveFast(activeFast: ActiveFast, nowEpochMillis: Long)
+    fun scheduleForActiveFast(
+        activeFast: ActiveFast,
+        nowEpochMillis: Long,
+        showNotifications: Boolean = true,
+    )
     fun cancelAll()
 }
 
@@ -73,8 +77,14 @@ class WorkManagerNotificationScheduler(
     private val context: Context,
 ) : NotificationScheduler {
 
-    override fun scheduleForActiveFast(activeFast: ActiveFast, nowEpochMillis: Long) {
-        FastingMilestoneWorker.ensureNotificationChannel(context)
+    override fun scheduleForActiveFast(
+        activeFast: ActiveFast,
+        nowEpochMillis: Long,
+        showNotifications: Boolean,
+    ) {
+        if (showNotifications) {
+            FastingMilestoneWorker.ensureNotificationChannel(context)
+        }
         cancelAll()
 
         val workManager = WorkManager.getInstance(context)
@@ -86,6 +96,7 @@ class WorkManagerNotificationScheduler(
                 .putString(FastingMilestoneWorker.KEY_TITLE, item.title)
                 .putString(FastingMilestoneWorker.KEY_BODY, item.body)
                 .putInt(FastingMilestoneWorker.KEY_NOTIFICATION_ID, item.id)
+                .putBoolean(FastingMilestoneWorker.KEY_SHOW_NOTIFICATION, showNotifications)
                 .build()
 
             val request = OneTimeWorkRequestBuilder<FastingMilestoneWorker>()
@@ -108,6 +119,10 @@ class WorkManagerNotificationScheduler(
 }
 
 object NoOpNotificationScheduler : NotificationScheduler {
-    override fun scheduleForActiveFast(activeFast: ActiveFast, nowEpochMillis: Long) = Unit
+    override fun scheduleForActiveFast(
+        activeFast: ActiveFast,
+        nowEpochMillis: Long,
+        showNotifications: Boolean,
+    ) = Unit
     override fun cancelAll() = Unit
 }

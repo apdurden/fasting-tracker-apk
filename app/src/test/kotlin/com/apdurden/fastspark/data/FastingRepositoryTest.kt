@@ -24,7 +24,11 @@ class FastingRepositoryTest {
         var cancelCalls = 0
         var lastScheduledFast: ActiveFast? = null
 
-        override fun scheduleForActiveFast(activeFast: ActiveFast, nowEpochMillis: Long) {
+        override fun scheduleForActiveFast(
+            activeFast: ActiveFast,
+            nowEpochMillis: Long,
+            showNotifications: Boolean,
+        ) {
             scheduledCalls++
             lastScheduledFast = activeFast
         }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Soft outer glow -->
+    <path
+        android:fillColor="#33FF9800"
+        android:pathData="M16,2 A14,14 0 1,1 15.99,2 Z" />
+    <!-- Playful flame mascot body -->
+    <path
+        android:fillColor="#FFFF6B4A"
+        android:pathData="M16,4.5 C16,4.5 23.5,11 23.5,18.2 C23.5,23 20.1,26.8 16,26.8 C11.9,26.8 8.5,23 8.5,18.2 C8.5,14.8 10.4,11.8 12.1,9.9 C11.9,11.9 12.7,13.2 14,13.5 C13.3,10.1 14.5,7 16,4.5 Z" />
+    <!-- Warm inner core -->
+    <path
+        android:fillColor="#FFFFE082"
+        android:pathData="M16,13.5 C18.6,16.2 19.4,20 19.4,21.5 C19.4,24 17.9,25.6 16,25.6 C14.1,25.6 12.6,24 12.6,21.5 C12.6,20 13.4,16.2 16,13.5 Z" />
+    <!-- Cute eyes -->
+    <path
+        android:fillColor="#FF2D1B18"
+        android:pathData="M13.5,19.3 A1.1,1.1 0 1,1 13.49,19.3 Z" />
+    <path
+        android:fillColor="#FF2D1B18"
+        android:pathData="M18.5,19.3 A1.1,1.1 0 1,1 18.49,19.3 Z" />
+    <!-- Happy smile -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14.3,22 C15.2,23 16.8,23 17.7,22"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF2D1B18" />
+    <!-- Sparkle star -->
+    <path
+        android:fillColor="#FFFFC107"
+        android:pathData="M25.5,5.5 L26.3,7.3 L28.1,8.1 L26.3,8.9 L25.5,10.7 L24.7,8.9 L22.9,8.1 L24.7,7.3 Z" />
+</vector>

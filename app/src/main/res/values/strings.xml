@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">FastSpark</string>
+    <string name="widget_description">Track your fasting countdown, streak, and start or stop fasts right from your home screen.</string>
 </resources>
